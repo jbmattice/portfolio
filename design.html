@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- width=device-width alone is sufficient in modern browsers; pinch zoom remains unrestricted -->
+  <!-- Viewport uses width=device-width alone without initial-scale or zoom-blocking attributes -->
   <meta name="viewport" content="width=device-width">
 
   <title>Jennifer Mattice | Digital Accessibility Portfolio</title>
@@ -21,6 +21,7 @@
        ========================================================================== */
     :root {
       --font-primary: 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
+      /* Fluid base font size that respects user browser/device zoom preferences */
       font-size: clamp(1.125rem, 1rem + 1vw, 1.35rem);
 
       --step-0: clamp(1.00rem, 0.92rem + 0.38vw, 1.25rem);
@@ -37,7 +38,7 @@
       --color-light: light-dark(#fcfcfc, #2d7d86);
       --color-accent: light-dark(#16365c, #E6F0FA);
       --color-accent-light: light-dark(#E6F0FA, #16365c);
-      --color-muted-border: light-dark(#ccc, #16365c);
+      --color-muted-border: light-dark(#ccc, #2c527a);
       --bg: light-dark(#FDFFFF, #16365c);
       --blue1: light-dark(#16365c, #FDFFFF);
       --blue2: light-dark(#16365c, #E6F0FA);
@@ -74,8 +75,9 @@
       html {
         scroll-behavior: auto;
       }
-      * {
+      *, *::before, *::after {
         transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
       }
     }
 
@@ -84,9 +86,54 @@
       padding: 0 var(--space-s, 1rem);
       background: var(--bg);
       font-size: 1rem;
-      max-width: 72rem;
+      max-width: 74rem;
       margin-left: auto;
       margin-right: auto;
+      overflow-x: clip;
+    }
+
+    /* Full-width top banner matching the Teach Access tutorial header bar */
+    .top-banner {
+      width: 100%;
+      padding-block: var(--space-m);
+      border-bottom: 2px solid var(--green1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-s) var(--space-m);
+    }
+
+    .top-banner-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-s) var(--space-m);
+    }
+
+    .top-banner-eyebrow {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green1);
+    }
+
+    .top-banner-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 4px;
+      color: var(--blue1);
+    }
+
+    .top-banner-home-link:hover,
+    .top-banner-home-link:focus-visible {
+      background-color: var(--ltbl-gr);
     }
 
     h1, h2, h3, h4 {
@@ -94,9 +141,16 @@
       font-weight: 700;
       margin: 0;
     }
-    h1 { font-size: var(--step-3); color: var(--blue1); }
-    h2 { font-size: var(--step-2); color: var(--green1); }
-    h3 { font-size: var(--step-1); color: var(--green2); }
+
+    h1 { font-size: var(--step-2); color: var(--blue1); }
+    h2 { font-size: var(--step-3); color: var(--blue1); }
+    h3 { font-size: var(--step-2); color: var(--green1); }
+    h4 { font-size: var(--step-1); color: var(--green2); }
+
+    a {
+      color: var(--green1);
+      touch-action: manipulation;
+    }
 
     *:focus-visible {
       outline: 3px solid var(--green1);
@@ -104,28 +158,33 @@
     }
 
     footer a:focus-visible {
-      outline: 3px solid #fcfcfc;
+      outline: 3px solid var(--blue1);
       outline-offset: 3px;
     }
 
     .skip-link {
       position: absolute;
-      top: -100px;
+      top: -120px;
       left: var(--space-m);
       background: var(--bl-gr);
       color: #fcfcfc;
-      padding: var(--space-s);
-      z-index: 100;
+      padding: var(--space-s) var(--space-m);
+      z-index: 200;
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 700;
       border-radius: 4px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      touch-action: manipulation;
     }
+
     .skip-link:focus {
       top: var(--space-m);
     }
 
     /* ==========================================================================
-       3. TEACH ACCESS TUTORIAL–INSPIRED SHELL & LAYOUT PRIMITIVES
+       3. TEACH ACCESS TUTORIAL-INSPIRED SHELL & LAYOUT PRIMITIVES
        ========================================================================== */
     .tutorial-shell {
       display: grid;
@@ -134,43 +193,38 @@
       padding-block: var(--space-m);
     }
 
-    @media (min-width: 56rem) {
+    @media (min-width: 58rem) {
       .tutorial-shell {
-        grid-template-columns: 15rem minmax(0, 1fr);
+        grid-template-columns: 16.5rem minmax(0, 1fr);
         gap: var(--space-l);
         align-items: start;
       }
     }
 
     .tutorial-sidebar {
-      border-bottom: 1px solid var(--color-muted-border);
+      border-bottom: 2px solid var(--color-muted-border);
       padding-bottom: var(--space-m);
     }
 
-    @media (min-width: 56rem) {
+    @media (min-width: 58rem) {
       .tutorial-sidebar {
         position: sticky;
         top: var(--space-m);
         border-bottom: none;
         border-right: 2px solid var(--green1);
-        padding-bottom: var(--space-m);
+        padding-bottom: var(--space-l);
         padding-right: var(--space-m);
       }
     }
 
-    .sidebar-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      margin-bottom: var(--space-m);
-    }
-
-    .sidebar-eyebrow {
-      font-size: 0.85rem;
+    .sidebar-group-heading {
+      font-size: 0.875rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--green1);
+      margin-bottom: 0.35rem;
+      padding-left: 0.5rem;
     }
 
     .sidebar-nav-list {
@@ -179,19 +233,20 @@
       margin: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-s);
+      gap: 0.35rem;
     }
 
-    @media (min-width: 56rem) {
+    @media (min-width: 58rem) {
       .sidebar-nav-list {
         flex-direction: column;
-        gap: 0.25rem;
+        gap: 0.2rem;
       }
     }
 
     .sidebar-nav-link {
-      display: inline-flex;
+      display: flex;
       align-items: center;
+      gap: 0.5rem;
       min-height: 44px;
       padding: 0.5rem 0.75rem;
       color: var(--blue1);
@@ -199,6 +254,7 @@
       text-decoration: none;
       border-radius: 4px;
       border-left: 3px solid transparent;
+      touch-action: manipulation;
     }
 
     .sidebar-nav-link:hover,
@@ -207,8 +263,17 @@
       border-left-color: var(--green1);
     }
 
+    .sidebar-nav-link[aria-current="page"] {
+      background-color: var(--ltbl-gr);
+      color: var(--blue1);
+      border-left-color: var(--blue1);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     .tutorial-content {
-      max-width: 72ch;
+      max-width: 74ch;
+      min-width: 0;
     }
 
     .l-stack > * + * {
@@ -230,105 +295,62 @@
       justify-content: space-between;
     }
 
+    /* ==========================================================================
+       4. COMPONENTS: CARDS, TAGS, BUTTONS, ACCORDIONS & PAGE NAV
+       ========================================================================== */
     .content-section {
       padding-block: var(--space-m);
       border-bottom: 1px solid var(--color-muted-border);
     }
 
-    /* ==========================================================================
-       4. SIDEBAR TABLIST & CASE STUDY PANELS
-       ========================================================================== */
-    .l-sidebar {
+    .content-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .case-study-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-m);
+    }
+
+    @media (min-width: 44rem) {
+      .case-study-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .case-index-card {
+      border: 1px solid var(--color-muted-border);
+      border-left: 4px solid var(--green1);
+      border-radius: 6px;
+      padding: var(--space-m);
+      background: var(--bg);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: var(--space-s);
     }
 
-    @media (min-width: 48rem) {
-      .l-sidebar {
-        display: grid;
-        grid-template-columns: 13rem minmax(0, 1fr);
-        gap: var(--space-m);
-      }
+    .case-index-card h4 {
+      color: var(--blue1);
     }
 
-    .l-sidebar > :first-child {
-      border-bottom: none;
-      padding-bottom: var(--space-s);
-    }
-
-    @media (min-width: 48rem) {
-      .l-sidebar > :first-child {
-        border-bottom: none;
-        border-right: 2px solid var(--green1);
-        padding-bottom: 0;
-        padding-right: var(--space-m);
-      }
-    }
-
-    .tab-trigger {
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      margin: 0;
-      cursor: pointer;
-      text-align: left;
-      font-size: 1.05rem;
-      font-family: inherit;
-      color: var(--green1);
+    .case-link {
       display: inline-flex;
       align-items: center;
+      gap: 0.4rem;
       min-height: 44px;
-      width: auto;
-      padding: var(--space-s) var(--space-m);
-      border-bottom: 3px solid transparent;
-      transition: all 0.2s ease;
-      touch-action: manipulation;
+      padding: 0.5rem 0.25rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      width: fit-content;
     }
 
-    @media (min-width: 48rem) {
-      .tab-trigger {
-        display: flex;
-        width: 100%;
-        padding: var(--space-s) var(--space-m);
-        border-bottom: none;
-        border-left: 3px solid transparent;
-      }
-    }
-
-    .tab-trigger:hover {
+    .case-link:hover,
+    .case-link:focus-visible {
       background-color: var(--ltbl-gr);
-    }
-
-    .tab-trigger[aria-selected="true"] {
-      font-weight: bold;
-      border-bottom: 3px solid var(--blue1);
-    }
-
-    @media (min-width: 48rem) {
-      .tab-trigger[aria-selected="true"] {
-        border-bottom: none;
-        border-left: 3px solid var(--blue1);
-      }
-    }
-
-    .tab-trigger:focus-visible {
-      outline: 3px solid var(--blue1);
-      outline-offset: -3px;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    .project-card {
-      background: var(--bg);
-      padding: 0 0 0 var(--space-s);
-    }
-
-    .project-card:focus-visible {
-      outline: 3px solid var(--green1);
-      outline-offset: -3px;
+      padding-inline: 0.5rem;
       border-radius: 4px;
     }
 
@@ -336,10 +358,11 @@
       display: inline-block;
       background: var(--bl-wh);
       color: var(--bl-gr);
-      font-weight: bold;
+      font-weight: 700;
       font-size: 0.9rem;
-      padding: var(--space-s);
+      padding: 0.4rem 0.75rem;
       border-radius: 4px;
+      width: fit-content;
     }
 
     .cta-button {
@@ -351,29 +374,41 @@
       color: var(--lt-dk);
       padding: 0.75rem 1.25rem;
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 700;
       border-radius: 4px;
       touch-action: manipulation;
     }
 
-    .cta-button:hover {
+    .cta-button:hover,
+    .cta-button:focus-visible {
       background-color: var(--green1);
+      color: #fcfcfc;
     }
 
-    .sr-only:not(:focus):not(:active):not(:focus-within) {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      background-color: transparent;
+      color: var(--blue1);
+      border: 2px solid var(--green1);
+      padding: 0.65rem 1.1rem;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      touch-action: manipulation;
+    }
+
+    .secondary-button:hover,
+    .secondary-button:focus-visible {
+      background-color: var(--ltbl-gr);
     }
 
     .key-insight-box {
       background-color: var(--bl-wh);
       color: var(--bl-gr);
       padding: var(--space-s) var(--space-m);
-      margin: var(--space-s) 0;
       border-left: 4px solid var(--green1);
       border-radius: 0 4px 4px 0;
     }
@@ -387,40 +422,71 @@
       touch-action: manipulation;
     }
 
+    .breadcrumb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-s);
+      padding-bottom: var(--space-s);
+      border-bottom: 1px solid var(--color-muted-border);
+    }
+
+    .pager-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-m);
+      padding-top: var(--space-m);
+      margin-top: var(--space-m);
+      border-top: 2px solid var(--color-muted-border);
+    }
+
+    .sr-only:not(:focus):not(:active):not(:focus-within) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     footer {
       padding-block: var(--space-l);
     }
 
     footer a {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
       min-height: 44px;
-      min-width: 44px;
-      line-height: 44px;
-      padding: 0 0.5rem;
+      padding: 0.5rem 0.75rem;
+      font-weight: 700;
     }
 
     @media (forced-colors: active) {
-      .tab-trigger[aria-selected="true"] {
+      .sidebar-nav-link[aria-current="page"] {
         outline: 2px solid ButtonText;
         outline-offset: -2px;
       }
 
-      .key-insight-box {
-        outline: 1px solid ButtonText;
-        border-left-width: 6px;
-      }
-
-      .btn,
-      a[role="button"],
+      .case-index-card,
+      .key-insight-box,
+      .secondary-button,
       .cta-button {
+        border: 1px solid ButtonText;
         outline: 2px solid ButtonText;
         outline-offset: 1px;
       }
 
-      .btn:hover,
-      .btn:focus-visible,
-      a[role="button"]:hover,
-      a[role="button"]:focus-visible {
+      .cta-button:hover,
+      .cta-button:focus-visible,
+      .secondary-button:hover,
+      .secondary-button:focus-visible,
+      .case-link:hover,
+      .case-link:focus-visible,
+      footer a:hover,
+      footer a:focus-visible {
         text-decoration: underline;
         outline-color: Highlight;
         outline-width: 3px;
@@ -429,39 +495,308 @@
       footer a {
         text-decoration: underline;
       }
-
-      footer a:hover,
-      footer a:focus-visible {
-        outline: 2px solid Highlight;
-        outline-offset: 2px;
-      }
     }
   </style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  <div class="tutorial-shell">
-    <header class="tutorial-sidebar">
-      <div class="sidebar-brand">
-        <span class="sidebar-eyebrow">Accessibility Portfolio</span>
-        <h1>Jennifer Mattice</h1>
-      </div>
+  <!-- Polite live region announces view transitions for screen reader users -->
+  <div id="route-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
-      <nav aria-label="Primary Navigation">
+  <!-- Full-width header banner with full-width horizontal rule -->
+  <header class="top-banner">
+    <div class="top-banner-brand">
+      <span class="top-banner-eyebrow">Digital Accessibility Portfolio</span>
+      <h1>Jennifer Mattice</h1>
+    </div>
+    <nav aria-label="Site Home">
+      <a href="#/" data-route="/" class="top-banner-home-link">
+        <i class="ph ph-house" aria-hidden="true"></i>
+        <span>Overview</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="tutorial-shell">
+    <!-- Left navigation contains only the case studies list -->
+    <aside class="tutorial-sidebar" aria-label="Case Studies Navigation">
+      <nav aria-label="Case Studies">
+        <p class="sidebar-group-heading">Case Studies</p>
         <ul class="sidebar-nav-list">
-          <li><a href="#about" class="sidebar-nav-link">1. About Me</a></li>
-          <li><a href="#projects" class="sidebar-nav-link">2. Case Studies</a></li>
-          <li><a href="#contact" class="sidebar-nav-link">3. Contact</a></li>
+          <li>
+            <a href="#/case-studies/legacy-app" data-route="/case-studies/legacy-app" class="sidebar-nav-link">
+              <span>01. Legacy App</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/case-studies/curriculum-chart" data-route="/case-studies/curriculum-chart" class="sidebar-nav-link">
+              <span>02. Curriculum Chart</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/case-studies/wcag-audit" data-route="/case-studies/wcag-audit" class="sidebar-nav-link">
+              <span>03. WCAG Audit</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/case-studies/pdf-ua" data-route="/case-studies/pdf-ua" class="sidebar-nav-link">
+              <span>04. PDF/UA</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/case-studies/design-system" data-route="/case-studies/design-system" class="sidebar-nav-link">
+              <span>05. Design System</span>
+            </a>
+          </li>
         </ul>
       </nav>
-    </header>
+    </aside>
 
-    <main id="main" class="tutorial-content l-stack l-stack--large" tabindex="-1">
-      <section id="about" aria-labelledby="about-heading" class="content-section">
-        <div class="l-stack">
-          <h2 id="about-heading">About Me</h2>
-          <div class="about-me l-stack">
+    <main id="main" class="tutorial-content" tabindex="-1">
+      <!-- Dynamic view content renders here -->
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CASE_STUDIES = [
+        {
+          slug: 'legacy-app',
+          navLabel: '01. Legacy App',
+          title: 'Legacy Course Catalog and Transportation Application',
+          meta: 'Accessibility rebuild • Mobile-first • Section 508 / WCAG 2.1 AA',
+          summary: 'Modernized and optimized legacy content into a mobile-responsive, 508-compliant platform. The work focused on making course and transportation information usable for students and parents across devices and assistive technologies.',
+          keyInsight: 'Accessibility issues often stem from structural constraints inside the system, not just visual design choices.',
+          externalLink: {
+            label: 'Academy Transportation Finder',
+            url: 'https://isweb.fcps.edu/CTE/',
+            srNote: '(opens in new tab)',
+            icon: 'ph-arrow-square-out'
+          },
+          sections: [
+            {
+              heading: 'Challenges',
+              type: 'list',
+              items: [
+                'Legacy content was not designed for accessibility and required substantial restructuring',
+                'A mandatory CMS shell introduced layout and styling constraints that limited direct fixes',
+                'Known accessibility defects existed in the underlying structure and brand styling',
+                'The experience needed to work reliably on mobile, desktop, and with assistive technologies'
+              ]
+            },
+            {
+              heading: 'Solutions',
+              type: 'list',
+              items: [
+                'Re-architected the content using semantic HTML to improve structure and assistive technology support',
+                'Engineered custom HTML5/CSS3 workarounds to compensate for shell-level accessibility defects',
+                'Remediated layout, navigation, contrast, focus, zoom, and reflow issues',
+                'Added print support with a dedicated print stylesheet for users who needed hard copies',
+                'Made incremental improvements over a three-month period while working within existing constraints'
+              ]
+            },
+            {
+              heading: 'Tradeoffs and Decisions',
+              type: 'paragraph',
+              text: 'I could not change the CMS shell or brand styling directly, so I prioritized accessibility first and then improved usability with targeted enhancements such as print functionality and CSS refinements. If I had access to the shell CSS, I would have resolved more issues at the source; instead, I focused on the highest-impact changes that could be delivered safely within the existing system.'
+            },
+            {
+              heading: 'Impact',
+              type: 'paragraph',
+              text: 'Students and parents now have full access to the information using screen readers, keyboard navigation, and zoom up to 400%. The experience is also more usable on mobile and desktop, with clearer structure, better performance, and improved print output.'
+            }
+          ]
+        },
+        {
+          slug: 'curriculum-chart',
+          navLabel: '02. Curriculum Chart',
+          title: 'Accessible Gantt Chart for Curriculum Timeline',
+          meta: 'Data visualization • System design • WCAG compliance',
+          summary: 'Designed and implemented a reusable, accessible timeline system across 100+ curriculum pages by grade level and subject area to visualize learning progression by quarter and week.',
+          keyInsight: 'Accessibility and translation needs shaped the information design as much as the visual presentation.',
+          externalLink: {
+            label: 'Grade 5 Math Curriculum',
+            url: 'https://www.fcps.edu/node/47287',
+            srNote: '(opens in new tab)',
+            icon: 'ph-arrow-square-out'
+          },
+          sections: [
+            {
+              heading: 'Challenges',
+              type: 'list',
+              items: [
+                'Organizational leadership needed a visual representation of the school year by week and quarter.',
+                'The source content was provided in a table, but a traditional table would not work because the data required merged and split cells.',
+                'Image-based solutions would not translate cleanly for families who needed multilingual access.',
+                'Many attempted solutions did not mesh with the CMS, requiring multiple iterations to find a workable CSS-only approach.',
+                'Unit lengths varied significantly, from 3-week units to 5-week units, and the design needed to adapt across grade levels and subject areas.',
+                'The solution had to be manually replicated across 100+ pages, so it needed to be scalable and efficient to maintain.'
+              ]
+            },
+            {
+              heading: 'Solutions',
+              type: 'list',
+              items: [
+                'Rejected image-based approaches so the content would remain accessible and translatable.',
+                'Avoided traditional tables because split and merged cells would create structural and accessibility problems.',
+                'Researched and tested CSS-only chart patterns until I found a solution that worked within the CMS.',
+                'Designed a flexible structure that could support varying unit lengths and differences across subjects and grade levels.',
+                'Created custom CSS that transformed the timeline into a mobile-friendly bulleted list on smaller screens.',
+                'Ensured the final pattern remained usable with keyboard navigation and screen readers.'
+              ]
+            },
+            {
+              heading: 'Tradeoffs and Decisions',
+              type: 'paragraph',
+              text: 'I needed a solution that balanced accessibility, translation, and maintainability while working within CMS constraints. I chose a CSS-only pattern because it could scale across 100+ pages, support mobile users, and adapt to changing content structures without introducing unnecessary complexity.'
+            },
+            {
+              heading: 'Impact',
+              type: 'paragraph',
+              text: 'Teachers now share these pages with parents at the beginning of the school year during back-to-school night. Instead of relying on high-level PDFs or handouts, parents can see the exact standards taught in each unit by week and by quarter. This gives families a clearer understanding of the curriculum and improves communication between home and school.'
+            }
+          ]
+        },
+        {
+          slug: 'wcag-audit',
+          navLabel: '03. WCAG Audit',
+          title: 'Accessibility Audit and Remediation Guidance',
+          meta: 'WCAG audit • Developer collaboration • Remediation guidance',
+          summary: 'Conducted a comprehensive WCAG 2.2 AA audit of a dynamic web platform, evaluating 55 success criteria and identifying critical accessibility issues.',
+          keyInsight: 'Many accessibility barriers came from structure, labeling, and responsive behavior, not just color contrast or obvious missing text.',
+          externalLink: null,
+          sections: [
+            {
+              heading: 'Challenges',
+              type: 'list',
+              items: [
+                'Missing or inconsistent alt text for images and functional graphics',
+                'Reflow and zoom issues causing horizontal scrolling at higher magnification',
+                'Unclear link purpose and inconsistent labeling across controls',
+                'ARIA and semantic HTML mismatches affecting screen reader output'
+              ]
+            },
+            {
+              heading: 'Approach',
+              type: 'list',
+              items: [
+                'Used DHS Trusted Tester methodology to evaluate compliance systematically',
+                'Tested with NVDA, keyboard navigation, ANDI, and IBM Accessibility Checker',
+                'Reviewed structure, labels, reading order, and responsive behavior',
+                'Documented findings and recommendations for the development team'
+              ]
+            },
+            {
+              heading: 'Sample Findings',
+              type: 'rich-list',
+              entries: [
+                { lead: 'Missing alt text:', body: 'Images were hidden or lacked meaningful descriptions.' },
+                { lead: 'Reflow issues:', body: 'Content required horizontal scrolling at higher zoom levels.' },
+                { lead: 'Unclear link purpose:', body: 'Links and controls were inconsistently labeled.' }
+              ]
+            },
+            {
+              heading: 'Outcome',
+              type: 'paragraph',
+              text: 'Provided detailed remediation guidance and collaborated with developers to improve accessibility and awareness across the platform.'
+            }
+          ]
+        },
+        {
+          slug: 'pdf-ua',
+          navLabel: '04. PDF/UA',
+          title: 'High-Volume K-6 Educational PDF Workbooks',
+          meta: 'PDF Remediation • Public Sector • WCAG 2.2 AA and PDF/UA',
+          summary: 'Led the accessibility architecture and remediation strategy for a massive suite of public summer curriculum workbooks spanning grades K-6. The benchmark project focused on a highly visual, 54-page 2nd Grade Language Arts workbook containing irregular multi-column layouts, tables, and vendor-provided assets.',
+          keyInsight: 'Upstream document templates and explicit non-interactive reading order design make large-scale PDF/UA remediation sustainable.',
+          externalLink: {
+            label: 'Grade 2 Language Arts Packet',
+            url: 'https://www.fcps.edu/system/files/forms/2026-06/grade2-la-packet-accessible.pdf',
+            srNote: '(PDF opens in new tab)',
+            icon: 'ph-file-pdf'
+          },
+          processText: 'Established a multi-stage production pipeline: content teams initiated layouts in Google Docs, utilized Grackle Docs for initial structural analysis, and exported to PDF. I then performed deep-level manual remediation in Adobe Acrobat Pro—rigorously walking the Tag Tree and verifying the Reading Order panel—before validating compliance using the PAC (PDF Accessibility Checker) engine.',
+          sections: [
+            {
+              heading: 'Challenges',
+              type: 'rich-list',
+              entries: [
+                { lead: 'Non-Interactive AT Navigation:', body: 'The document is designed to be printed rather than filled out digitally, yet it still had to remain fully navigable and coherent for students utilizing Assistive Technology (AT) without form fields. Very little documentation exists for this specific engineering requirement.' },
+                { lead: 'Inaccessible Third-Party Vendor Assets:', body: 'Embedded handwriting tracing pages featured a black line example followed by low-contrast grey lines for tracing. The vendor-supplied grey lines failed contrast requirements, creating a systemic barrier that could not be modified at the source.' },
+                { lead: 'Velocity and Scale:', body: 'Manually remediating tag structures, establishing reading flows, and fixing reading orders across 50 to 60+ pages per packet presents an immense time and resource bottleneck.' }
+              ]
+            },
+            {
+              heading: 'Solutions and Technical Tradeoffs',
+              type: 'rich-list',
+              entries: [
+                { lead: 'Custom Static Tagging Structures:', body: 'Engineered a predictable, linear keyboard reading order without relying on interactive form controls. Visual placeholders and text indicators were meticulously mapped to structural paragraph tags (<P>) and list elements to guide AT users through tasks meant for print.' },
+                { lead: 'Vendor Risk Management:', body: 'Documented the vendor-driven contrast failures as an institutional compliance exception. Compensated by rewriting explicit descriptive alt-text and layout instructions to ensure the intent of the handwriting exercises was communicated clearly via screen readers.' },
+                { lead: 'Pipeline Automation:', body: 'Created a reusable tagging template playbook for the curriculum staff, shifting accessibility upstream into Google Docs to radically reduce manual clean-up time in Acrobat.' }
+              ]
+            },
+            {
+              heading: 'Impact',
+              type: 'paragraph',
+              text: 'Established a scalable roadmap for the remaining K-6 packets, ensuring thousands of families have baseline summer learning access. The 2nd-grade benchmark artifact successfully passes automated PAC verification while preserving print fidelity.'
+            }
+          ]
+        },
+        {
+          slug: 'design-system',
+          navLabel: '05. Design System',
+          title: 'Inclusive Design System & Viewport Architecture',
+          meta: 'Design tokens • Viewport & zoom • Forced-colors & reflow',
+          summary: 'Standardized front-end primitives, semantic tokens, and viewport configuration to prevent zoom regressions, tap delays, and layout breaks across mobile and desktop viewports.',
+          keyInsight: 'Over-configuring viewport attributes with zoom locks or dynamic width overrides undermines both accessibility and interaction responsiveness.',
+          externalLink: null,
+          sections: [
+            {
+              heading: 'Viewport & Zoom Guardrails',
+              type: 'list',
+              items: [
+                'Use <meta name="viewport" content="width=device-width"> so mobile browsers set the layout viewport width cleanly without legacy boilerplate.',
+                'Never include maximum-scale or user-scalable=no, preserving user pinch and browser zoom.',
+                'Keep viewport meta declarations static in HTML rather than mutating width via scripts that can degrade mobile tap latency.'
+              ]
+            },
+            {
+              heading: 'Theme & Target Size Resilience',
+              type: 'list',
+              items: [
+                'Pair semantic design tokens with light-dark() and @media (forced-colors: active) rules.',
+                'Maintain minimum 44x44px interactive targets and visible focus indicators across all navigation and tab controls.'
+              ]
+            }
+          ]
+        }
+      ];
+
+      const mainEl = document.getElementById('main');
+      const announcerEl = document.getElementById('route-announcer');
+      const navLinks = Array.from(document.querySelectorAll('.sidebar-nav-link[data-route]'));
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeHash(hash) {
+        const raw = (hash || '#/').replace(/^#/, '');
+        if (!raw || raw === '/') return '/';
+        return raw.startsWith('/') ? raw : '/' + raw;
+      }
+
+      function renderAboutSection() {
+        return `
+          <section id="about" aria-labelledby="about-heading" class="content-section l-stack">
+            <h2 id="about-heading">About Me</h2>
             <p class="about-intro">
               I help teams make their digital experiences usable for everyone, not just compliant on paper. I've spent years doing that inside Fairfax County Public Schools, one of the largest school districts in the country. I'm used to working in complex environments with real constraints — legacy systems, non-technical stakeholders, huge scale. My background is in education and psychology, which shapes how I approach accessibility. I don't just flag WCAG violations. I translate what needs to change into language developers and content teams can actually act on. That's the part I'm really good at — bridging the gap between the standard and the human.
             </p>
@@ -531,308 +866,241 @@
                 <li>Translating issues into clear, developer-friendly fixes that preserve both accessibility and UI integrity.</li>
               </ul>
             </details>
-          </div>
-        </div>
-      </section>
+          </section>
+        `;
+      }
 
-      <section id="projects" aria-labelledby="projects-heading" class="content-section">
-        <div class="l-stack">
-          <div>
-            <h2 id="projects-heading">Portfolio</h2>
-            <p>The following projects demonstrate accessibility-focused design, auditing, and remediation across web, systems, and document-based experiences.</p>
-            <p class="key-insight-box"><strong>Keyboard Users:</strong> After tabbing to a project tab, use the Left/Right or Up/Down arrow keys to switch between case study panels.</p>
-          </div>
-
-          <div class="l-sidebar">
-            <div class="tab-list-wrapper">
-              <div role="tablist" aria-label="Case Studies Portfolio">
-                <button id="tab-catalog" role="tab" aria-selected="true" aria-controls="panel-catalog" class="tab-trigger" type="button">01. Legacy App</button>
-                <button id="tab-curriculum" role="tab" aria-selected="false" aria-controls="panel-curriculum" class="tab-trigger" type="button" tabindex="-1">02. Curriculum Chart</button>
-                <button id="tab-audit" role="tab" aria-selected="false" aria-controls="panel-audit" class="tab-trigger" type="button" tabindex="-1">03. WCAG Audit</button>
-                <button id="tab-media" role="tab" aria-selected="false" aria-controls="panel-media" class="tab-trigger" type="button" tabindex="-1">04. PDF/UA</button>
-                <button id="tab-meta" role="tab" aria-selected="false" aria-controls="panel-meta" class="tab-trigger" type="button" tabindex="-1">05. Design System</button>
-              </div>
+      function renderPortfolioOverviewSection() {
+        const cardsHtml = CASE_STUDIES.map((study) => `
+          <article class="case-index-card">
+            <div class="l-stack">
+              <span class="meta-tag">${escapeHtml(study.meta)}</span>
+              <h4>${escapeHtml(study.navLabel)}: ${escapeHtml(study.title)}</h4>
+              <p>${escapeHtml(study.summary)}</p>
             </div>
-
             <div>
-              <div id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog" class="project-card l-stack" tabindex="0">
-                <h3>Legacy Course Catalog and Transportation Application</h3>
-                <span class="meta-tag">Accessibility rebuild • Mobile-first • Section 508 / WCAG 2.1 AA</span>
-                <p>Modernized and optimized legacy content into a mobile-responsive, 508-compliant platform. The work focused on making course and transportation information usable for students and parents across devices and assistive technologies.</p>
-                <p><strong>Key Insight:</strong> Accessibility issues often stem from structural constraints inside the system, not just visual design choices.</p>
-                <div>
-                  <a href="https://isweb.fcps.edu/CTE/" class="cta-button" target="_blank" rel="noopener">Academy Transportation Finder <span aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span> <span class="sr-only">(opens in new tab)</span></a>
-                </div>
-
-                <details>
-                  <summary><strong>Challenges</strong></summary>
-                  <ul>
-                    <li>Legacy content was not designed for accessibility and required substantial restructuring</li>
-                    <li>A mandatory CMS shell introduced layout and styling constraints that limited direct fixes</li>
-                    <li>Known accessibility defects existed in the underlying structure and brand styling</li>
-                    <li>The experience needed to work reliably on mobile, desktop, and with assistive technologies</li>
-                  </ul>
-                </details>
-
-                <details>
-                  <summary><strong>Solutions</strong></summary>
-                  <ul>
-                    <li>Re-architected the content using semantic HTML to improve structure and assistive technology support</li>
-                    <li>Engineered custom HTML5/CSS3 workarounds to compensate for shell-level accessibility defects</li>
-                    <li>Remediated layout, navigation, contrast, focus, zoom, and reflow issues</li>
-                    <li>Added print support with a dedicated print stylesheet for users who needed hard copies</li>
-                    <li>Made incremental improvements over a three-month period while working within existing constraints</li>
-                  </ul>
-                </details>
-
-                <details>
-                  <summary><strong>Tradeoffs and Decisions</strong></summary>
-                  <p>
-                    I could not change the CMS shell or brand styling directly, so I prioritized accessibility first and then
-                    improved usability with targeted enhancements such as print functionality and CSS refinements. If I had access
-                    to the shell CSS, I would have resolved more issues at the source; instead, I focused on the highest-impact
-                    changes that could be delivered safely within the existing system.
-                  </p>
-                </details>
-
-                <p>
-                  <strong>Impact:</strong> Students and parents now have full access to the information using screen readers,
-                  keyboard navigation, and zoom up to 400%. The experience is also more usable on mobile and desktop, with
-                  clearer structure, better performance, and improved print output.
-                </p>
-              </div>
-
-              <div id="panel-curriculum" role="tabpanel" tabindex="0" aria-labelledby="tab-curriculum" class="project-card l-stack" hidden>
-                <h3>Accessible Gantt Chart for Curriculum Timeline</h3>
-                <span class="meta-tag">Data visualization • System design • WCAG compliance</span>
-                <p>Designed and implemented a reusable, accessible timeline system across 100+ curriculum pages by grade level and subject area to visualize learning progression by quarter and week.</p>
-                <p>
-                  <strong>Key Insight:</strong> Accessibility and translation needs shaped the information design as much as the visual presentation.
-                </p>
-
-                <p>
-                  <a href="https://www.fcps.edu/node/47287" class="cta-button" target="_blank" rel="noopener">Grade 5 Math Curriculum <span aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span>
-                  <span class="sr-only">(opens in new tab)</span></a>
-                </p>
-
-                <details>
-                  <summary><strong>Challenges</strong></summary>
-                  <ul>
-                    <li>Organizational leadership needed a visual representation of the school year by week and quarter.</li>
-                    <li>The source content was provided in a table, but a traditional table would not work because the data required merged and split cells.</li>
-                    <li>Image-based solutions would not translate cleanly for families who needed multilingual access.</li>
-                    <li>Many attempted solutions did not mesh with the CMS, requiring multiple iterations to find a workable CSS-only approach.</li>
-                    <li>Unit lengths varied significantly, from 3-week units to 5-week units, and the design needed to adapt across grade levels and subject areas.</li>
-                    <li>The solution had to be manually replicated across 100+ pages, so it needed to be scalable and efficient to maintain.</li>
-                  </ul>
-                </details>
-
-                <details>
-                  <summary><strong>Solutions</strong></summary>
-                  <ul>
-                    <li>Rejected image-based approaches so the content would remain accessible and translatable.</li>
-                    <li>Avoided traditional tables because split and merged cells would create structural and accessibility problems.</li>
-                    <li>Researched and tested CSS-only chart patterns until I found a solution that worked within the CMS.</li>
-                    <li>Designed a flexible structure that could support varying unit lengths and differences across subjects and grade levels.</li>
-                    <li>Created custom CSS that transformed the timeline into a mobile-friendly bulleted list on smaller screens.</li>
-                    <li>Ensured the final pattern remained usable with keyboard navigation and screen readers.</li>
-                  </ul>
-                </details>
-
-                <details>
-                  <summary><strong>Tradeoffs and Decisions</strong></summary>
-                  <p>
-                    I needed a solution that balanced accessibility, translation, and maintainability while working within CMS
-                    constraints. I chose a CSS-only pattern because it could scale across 100+ pages, support mobile users, and
-                    adapt to changing content structures without introducing unnecessary complexity.
-                  </p>
-                </details>
-
-                <p>
-                  <strong>Impact:</strong>
-                  Teachers now share these pages with parents at the beginning of the school year during back-to-school night.
-                  Instead of relying on high-level PDFs or handouts, parents can see the exact standards taught in each unit by
-                  week and by quarter. This gives families a clearer understanding of the curriculum and improves communication
-                  between home and school.
-                </p>
-              </div>
-
-              <div id="panel-audit" role="tabpanel" tabindex="0" aria-labelledby="tab-audit" class="project-card l-stack" hidden>
-                <h3>Accessibility Audit and Remediation Guidance</h3>
-                <span class="meta-tag">WCAG audit • Developer collaboration • Remediation guidance</span>
-                <p>
-                  Conducted a comprehensive WCAG 2.2 AA audit of a dynamic web platform, evaluating 55 success criteria and
-                  identifying critical accessibility issues.
-                </p>
-
-                <p>
-                  <strong>Key Insight:</strong> Many accessibility barriers came from structure, labeling, and responsive behavior,
-                  not just color contrast or obvious missing text.
-                </p>
-
-                <details>
-                  <summary><strong>Challenges</strong></summary>
-                  <ul>
-                    <li>Missing or inconsistent alt text for images and functional graphics</li>
-                    <li>Reflow and zoom issues causing horizontal scrolling at higher magnification</li>
-                    <li>Unclear link purpose and inconsistent labeling across controls</li>
-                    <li>ARIA and semantic HTML mismatches affecting screen reader output</li>
-                  </ul>
-                </details>
-
-                <details>
-                  <summary><strong>Approach</strong></summary>
-                  <ul>
-                    <li>Used DHS Trusted Tester methodology to evaluate compliance systematically</li>
-                    <li>Tested with NVDA, keyboard navigation, ANDI, and IBM Accessibility Checker</li>
-                    <li>Reviewed structure, labels, reading order, and responsive behavior</li>
-                    <li>Documented findings and recommendations for the development team</li>
-                  </ul>
-                </details>
-
-                <details>
-                  <summary><strong>Sample Findings</strong></summary>
-                  <ul>
-                    <li><strong>Missing alt text:</strong> Images were hidden or lacked meaningful descriptions.</li>
-                    <li><strong>Reflow issues:</strong> Content required horizontal scrolling at higher zoom levels.</li>
-                    <li><strong>Unclear link purpose:</strong> Links and controls were inconsistently labeled.</li>
-                  </ul>
-                </details>
-
-                <p>
-                  <strong>Outcome:</strong> Provided detailed remediation guidance and collaborated with developers to improve
-                  accessibility and awareness across the platform.
-                </p>
-              </div>
-
-              <div id="panel-media" role="tabpanel" tabindex="0" aria-labelledby="tab-media" class="project-card l-stack" hidden>
-                <h3>High-Volume K-6 Educational PDF Workbooks</h3>
-                <span class="meta-tag">PDF Remediation • Public Sector • WCAG 2.2 AA and PDF/UA</span>
-                <p>
-                  Led the accessibility architecture and remediation strategy for a massive suite of public summer curriculum workbooks spanning grades K-6. The benchmark project focused on a highly visual, 54-page 2nd Grade Language Arts workbook containing irregular multi-column layouts, tables, and vendor-provided assets.
-                </p>
-                <p>
-                  <a href="https://www.fcps.edu/system/files/forms/2026-06/grade2-la-packet-accessible.pdf" class="cta-button" target="_blank" rel="noopener">Grade 2 Language Arts Packet <span aria-hidden="true"><i class="ph ph-file-pdf"></i> <i class="ph ph-arrow-square-out"></i></span>
-                  <span class="sr-only">(PDF opens in new tab)</span></a>
-                </p>
-                <h4>The Process</h4>
-                <p>Established a multi-stage production pipeline: content teams initiated layouts in Google Docs, utilized Grackle Docs for initial structural analysis, and exported to PDF. I then performed deep-level manual remediation in Adobe Acrobat Pro—rigorously walking the Tag Tree and verifying the Reading Order panel—before validating compliance using the PAC (PDF Accessibility Checker) engine.</p>
-
-                <details>
-                  <summary><strong>Challenges</strong></summary>
-                  <ul>
-                    <li><strong>Non-Interactive AT Navigation:</strong> The document is designed to be printed rather than filled out digitally, yet it still had to remain fully navigable and coherent for students utilizing Assistive Technology (AT) without form fields. Very little documentation exists for this specific engineering requirement.</li>
-                    <li><strong>Inaccessible Third-Party Vendor Assets:</strong> Embedded handwriting tracing pages featured a black line example followed by low-contrast grey lines for tracing. The vendor-supplied grey lines failed contrast requirements, creating a systemic barrier that could not be modified at the source.</li>
-                    <li><strong>Velocity and Scale:</strong> Manually remediating tag structures, establishing reading flows, and fixing reading orders across 50 to 60+ pages per packet presents an immense time and resource bottleneck.</li>
-                  </ul>
-                </details>
-
-                <details>
-                  <summary><strong>Solutions and Technical Tradeoffs</strong></summary>
-                  <ul>
-                    <li><strong>Custom Static Tagging Structures:</strong> Engineered a predictable, linear keyboard reading order without relying on interactive form controls. Visual placeholders and text indicators were meticulously mapped to structural paragraph tags (<code>&lt;P&gt;</code>) and list elements to guide AT users through tasks meant for print.</li>
-                    <li><strong>Vendor Risk Management:</strong> Documented the vendor-driven contrast failures as an institutional compliance exception. Compensated by rewriting explicit descriptive alt-text and layout instructions to ensure the *intent* of the handwriting exercises was communicated clearly via screen readers.</li>
-                    <li><strong>Pipeline Automation:</strong> Created a reusable tagging template playbook for the curriculum staff, shifting accessibility upstream into Google Docs to radically reduce manual clean-up time in Acrobat.</li>
-                  </ul>
-                </details>
-
-                <p>
-                  <strong>Impact:</strong> Established a scalable roadmap for the remaining K-6 packets, ensuring thousands of families have baseline summer learning access. The 2nd-grade benchmark artifact successfully passes automated PAC verification while preserving print fidelity.
-                </p>
-              </div>
-
-              <div id="panel-meta" role="tabpanel" tabindex="0" aria-labelledby="tab-meta" class="project-card l-stack" hidden>
-                <h3>Inclusive Design System &amp; Viewport Architecture</h3>
-                <span class="meta-tag">Design tokens • Viewport &amp; zoom • Forced-colors &amp; reflow</span>
-                <p>
-                  Standardized front-end primitives, semantic tokens, and viewport configuration to prevent zoom regressions, tap delays, and layout breaks across mobile and desktop viewports.
-                </p>
-                <p>
-                  <strong>Key Insight:</strong> Over-configuring viewport attributes with zoom locks or dynamic width overrides undermines both accessibility and interaction responsiveness.
-                </p>
-
-                <details>
-                  <summary><strong>Viewport &amp; Zoom Guardrails</strong></summary>
-                  <ul>
-                    <li>Use <code>&lt;meta name="viewport" content="width=device-width"&gt;</code> so mobile browsers set the layout viewport width cleanly without legacy boilerplate.</li>
-                    <li>Never include <code>maximum-scale</code> or <code>user-scalable=no</code>, preserving user pinch and browser zoom.</li>
-                    <li>Keep viewport meta declarations static in HTML rather than mutating width via scripts that can degrade mobile tap latency.</li>
-                  </ul>
-                </details>
-
-                <details>
-                  <summary><strong>Theme &amp; Target Size Resilience</strong></summary>
-                  <ul>
-                    <li>Pair semantic design tokens with <code>light-dark()</code> and <code>@media (forced-colors: active)</code> rules.</li>
-                    <li>Maintain minimum 44x44px interactive targets and visible focus indicators across all navigation and tab controls.</li>
-                  </ul>
-                </details>
-              </div>
+              <a href="#/case-studies/${escapeHtml(study.slug)}" class="case-link">
+                <span>Read Case Study</span>
+                <i class="ph ph-arrow-right" aria-hidden="true"></i>
+              </a>
             </div>
+          </article>
+        `).join('');
+
+        return `
+          <section id="portfolio-overview" aria-labelledby="portfolio-overview-heading" class="content-section l-stack">
+            <div class="l-stack">
+              <h2 id="portfolio-overview-heading">Portfolio Case Studies</h2>
+              <p>Select an individual case study page to explore challenges, technical decisions, remediation workflows, and real-world impact.</p>
+            </div>
+            <div class="case-study-grid">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderContactSection() {
+        return `
+          <section id="contact" aria-labelledby="contact-heading" class="content-section l-stack">
+            <h2 id="contact-heading">Contact</h2>
+            <p>
+              I collaborate with product teams, educators, and engineering groups on Section 508 and WCAG 2.2 AA accessibility audits, remediation roadmaps, accessible front-end patterns, and PDF/UA document pipelines.
+            </p>
+            <div class="key-insight-box">
+              <strong>Collaboration Focus:</strong> Practical, developer-ready guidance grounded in DHS Trusted Tester methodology, human-centered design, and real-world system constraints.
+            </div>
+            <div class="l-cluster">
+              <a href="#/case-studies/legacy-app" class="cta-button">
+                <span>Explore Case Studies</span>
+                <i class="ph ph-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="#/about" class="secondary-button">
+                <span>Review About Me</span>
+              </a>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderLandingView() {
+        return `
+          <div class="l-stack l-stack--large">
+            ${renderAboutSection()}
+            ${renderPortfolioOverviewSection()}
+            ${renderContactSection()}
           </div>
-        </div>
-      </section>
+        `;
+      }
 
-      <footer id="contact" aria-labelledby="contact-heading" class="l-stack">
-        <h2 id="contact-heading">Contact</h2>
-        <p>Available for digital accessibility consulting, WCAG 2.2 AA / Section 508 audits, remediation architecture, and accessible design system work.</p>
-        <div class="l-cluster">
-          <a href="#about">Back to About</a>
-          <a href="#projects">Back to Portfolio</a>
-        </div>
-      </footer>
-    </main>
-  </div>
+      function renderCaseStudyView(study, index) {
+        const prevStudy = index > 0 ? CASE_STUDIES[index - 1] : null;
+        const nextStudy = index < CASE_STUDIES.length - 1 ? CASE_STUDIES[index + 1] : null;
 
-  <script>
-    (function () {
-      const tablist = document.querySelector('[role="tablist"]');
-      if (!tablist) return;
+        const processBlock = study.processText
+          ? `
+            <div class="l-stack">
+              <h4>The Process</h4>
+              <p>${escapeHtml(study.processText)}</p>
+            </div>
+          `
+          : '';
 
-      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-      const panels = tabs
-        .map((tab) => document.getElementById(tab.getAttribute('aria-controls')))
-        .filter(Boolean);
+        const sectionsHtml = study.sections.map((sec) => {
+          if (sec.type === 'paragraph') {
+            return `
+              <details open>
+                <summary><strong>${escapeHtml(sec.heading)}</strong></summary>
+                <p>${escapeHtml(sec.text)}</p>
+              </details>
+            `;
+          }
 
-      function activateTab(nextTab, moveFocus = true) {
-        tabs.forEach((tab, index) => {
-          const isSelected = tab === nextTab;
-          tab.setAttribute('aria-selected', String(isSelected));
-          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
-          if (panels[index]) {
-            panels[index].hidden = !isSelected;
+          if (sec.type === 'rich-list') {
+            const listItems = sec.entries.map((entry) => `
+              <li><strong>${escapeHtml(entry.lead)}</strong> ${escapeHtml(entry.body)}</li>
+            `).join('');
+            return `
+              <details open>
+                <summary><strong>${escapeHtml(sec.heading)}</strong></summary>
+                <ul>${listItems}</ul>
+              </details>
+            `;
+          }
+
+          const itemsHtml = sec.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+          return `
+            <details open>
+              <summary><strong>${escapeHtml(sec.heading)}</strong></summary>
+              <ul>${itemsHtml}</ul>
+            </details>
+          `;
+        }).join('');
+
+        const externalCta = study.externalLink
+          ? `
+            <div>
+              <a href="${escapeHtml(study.externalLink.url)}" class="cta-button" target="_blank" rel="noopener">
+                <span>${escapeHtml(study.externalLink.label)}</span>
+                <span aria-hidden="true">
+                  <i class="ph ${escapeHtml(study.externalLink.icon)}"></i>
+                  <i class="ph ph-arrow-square-out"></i>
+                </span>
+                <span class="sr-only">${escapeHtml(study.externalLink.srNote)}</span>
+              </a>
+            </div>
+          `
+          : '';
+
+        return `
+          <article aria-labelledby="case-study-heading" class="l-stack">
+            <div class="breadcrumb-bar">
+              <a href="#/" class="case-link">
+                <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                <span>Back to Landing Page</span>
+              </a>
+              <span class="sidebar-eyebrow">${escapeHtml(study.navLabel)} of 05</span>
+            </div>
+
+            <div class="l-stack">
+              <span class="meta-tag">${escapeHtml(study.meta)}</span>
+              <h2 id="case-study-heading">${escapeHtml(study.title)}</h2>
+              <p>${escapeHtml(study.summary)}</p>
+              <div class="key-insight-box">
+                <strong>Key Insight:</strong> ${escapeHtml(study.keyInsight)}
+              </div>
+              ${externalCta}
+            </div>
+
+            ${processBlock}
+
+            <div class="l-stack">
+              ${sectionsHtml}
+            </div>
+
+            <nav aria-label="Case Study Pagination" class="pager-nav">
+              <div>
+                ${prevStudy
+                  ? `<a href="#/case-studies/${escapeHtml(prevStudy.slug)}" class="secondary-button"><i class="ph ph-arrow-left" aria-hidden="true"></i><span>Previous: ${escapeHtml(prevStudy.navLabel)}</span></a>`
+                  : `<a href="#/" class="secondary-button"><i class="ph ph-house" aria-hidden="true"></i><span>Landing Page</span></a>`
+                }
+              </div>
+              <div>
+                ${nextStudy
+                  ? `<a href="#/case-studies/${escapeHtml(nextStudy.slug)}" class="cta-button"><span>Next: ${escapeHtml(nextStudy.navLabel)}</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>`
+                  : `<a href="#/contact" class="cta-button"><span>Contact Jennifer</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>`
+                }
+              </div>
+            </nav>
+          </article>
+        `;
+      }
+
+      function updateNavCurrent(activeRoute) {
+        navLinks.forEach((link) => {
+          const targetRoute = link.getAttribute('data-route');
+          if (targetRoute === activeRoute) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
           }
         });
+      }
 
-        if (moveFocus) {
-          nextTab.focus();
+      function navigateTo(route, shouldFocus = true) {
+        const cleanRoute = normalizeHash(window.location.hash || route || '/');
+        let announcement = '';
+        let pageTitle = 'Jennifer Mattice | Digital Accessibility Portfolio';
+
+        if (cleanRoute === '/about') {
+          mainEl.innerHTML = `<div class="l-stack">${renderAboutSection()}<div class="l-cluster"><a href="#/" class="secondary-button"><i class="ph ph-arrow-left" aria-hidden="true"></i><span>Back to Landing Page</span></a><a href="#/case-studies/legacy-app" class="cta-button"><span>View Case Studies</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></div></div>`;
+          pageTitle = 'About Me | Jennifer Mattice';
+          announcement = 'Navigated to About Me.';
+          updateNavCurrent('/about');
+        } else if (cleanRoute === '/contact') {
+          mainEl.innerHTML = `<div class="l-stack">${renderContactSection()}<div class="l-cluster"><a href="#/" class="secondary-button"><i class="ph ph-arrow-left" aria-hidden="true"></i><span>Back to Landing Page</span></a></div></div>`;
+          pageTitle = 'Contact | Jennifer Mattice';
+          announcement = 'Navigated to Contact.';
+          updateNavCurrent('/contact');
+        } else if (cleanRoute.startsWith('/case-studies/')) {
+          const slug = cleanRoute.replace('/case-studies/', '');
+          const index = CASE_STUDIES.findIndex((item) => item.slug === slug);
+          const resolvedIndex = index >= 0 ? index : 0;
+          const study = CASE_STUDIES[resolvedIndex];
+          mainEl.innerHTML = renderCaseStudyView(study, resolvedIndex);
+          pageTitle = `${study.title} | Jennifer Mattice`;
+          announcement = `Navigated to case study: ${study.title}.`;
+          updateNavCurrent(`/case-studies/${study.slug}`);
+        } else {
+          mainEl.innerHTML = renderLandingView();
+          pageTitle = 'Jennifer Mattice | Digital Accessibility Portfolio';
+          announcement = 'Navigated to Landing Page with About Me, Portfolio Case Studies, and Contact sections.';
+          updateNavCurrent('/');
+        }
+
+        document.title = pageTitle;
+        announcerEl.textContent = '';
+        window.requestAnimationFrame(() => {
+          announcerEl.textContent = announcement;
+        });
+
+        if (shouldFocus) {
+          const heading = mainEl.querySelector('h2');
+          if (heading) {
+            heading.setAttribute('tabindex', '-1');
+            heading.focus({ preventScroll: false });
+          } else {
+            mainEl.focus({ preventScroll: false });
+          }
         }
       }
 
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => activateTab(tab, false));
+      window.addEventListener('hashchange', () => {
+        navigateTo(window.location.hash, true);
       });
 
-      tablist.addEventListener('keydown', (event) => {
-        const currentIndex = tabs.indexOf(document.activeElement);
-        if (currentIndex === -1) return;
-
-        let targetIndex = null;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          targetIndex = (currentIndex + 1) % tabs.length;
-        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          targetIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-        } else if (event.key === 'Home') {
-          targetIndex = 0;
-        } else if (event.key === 'End') {
-          targetIndex = tabs.length - 1;
-        }
-
-        if (targetIndex !== null) {
-          event.preventDefault();
-          activateTab(tabs[targetIndex], true);
-        }
-      });
+      // Render initial view on load without stealing focus before user interaction
+      navigateTo(window.location.hash || '#/', false);
     })();
   </script>
 </body>
