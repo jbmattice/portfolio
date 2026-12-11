@@ -17,22 +17,13 @@
 <script src="https://www.w3schools.com/lib/w3.js"></script>
 
 </head>
-<body>
-  <a href="#main" class="skip-link">Skip to main content</a>
-
-  <!-- Polite live region announces view transitions for screen reader users -->
-  <div id="route-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- Full-width header banner with full-width horizontal rule -->
-  <header class="top-banner">
-    <div w3-include-html="top.html"></div>
-  </header>
-
+<div w3-include-html="top.html"></div>
+ 
   <div class="tutorial-shell">
     <!-- Left navigation contains only the case studies list -->
    <div w3-include-html="side.html"></div>
     <main id="main" class="tutorial-content" tabindex="-1">
-      <section id="about" aria-labelledby="about-heading" class="content-section l-stack">
+            <section id="portfolio" aria-labelledby="about-heading" class="content-section l-stack">
             <h2 id="about-heading">Legacy Course Catalog and Transportation Application</h2>
           
               <span class="meta-tag">Accessibility rebuild • Mobile-first • Section 508 / WCAG 2.1 AA</span>
