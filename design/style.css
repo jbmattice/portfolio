@@ -203,7 +203,6 @@
     .sidebar-group-heading {
       font-size: 0.875rem;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--green1);
       margin-bottom: 0.35rem;
@@ -234,7 +233,6 @@
       padding: 0.5rem 0.75rem;
       color: var(--blue1);
       font-weight: 700;
-      text-decoration: none;
       border-radius: 4px;
       border-left: 3px solid transparent;
       touch-action: manipulation;
@@ -367,7 +365,7 @@
 
     .cta-button:hover,
     .cta-button:focus-visible {
-      background-color: var(--ltbl-gr);
+      background-color: var(--bl-gr);
       color: #fcfcfc;
     }
 
