@@ -293,6 +293,9 @@
       grid-template-columns: 1fr;
       gap: var(--space-m);
     }
+.case-study-grid .case-index-card .l-stack img {
+  object-fit: contain;
+}
 
     @media (min-width: 44rem) {
       .case-study-grid {
