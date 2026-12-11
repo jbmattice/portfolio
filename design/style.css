@@ -313,7 +313,7 @@
       justify-content: space-between;
       gap: var(--space-s);
     }
-.case-index-card img {
+.case-study-grid .case-index-card .l-stack img {
   object-fit: contain;
 }
 
