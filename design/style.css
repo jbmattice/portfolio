@@ -53,6 +53,11 @@
       color-scheme: light dark;
       scroll-behavior: smooth;
     }
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
 
     @media (prefers-reduced-motion: reduce) {
       html {
@@ -293,9 +298,7 @@
       grid-template-columns: 1fr;
       gap: var(--space-m);
     }
-.case-study-grid .case-index-card .l-stack img {
-  object-fit: contain;
-}
+
 
     @media (min-width: 44rem) {
       .case-study-grid {
@@ -314,9 +317,6 @@
       justify-content: space-between;
       gap: var(--space-s);
     }
-.case-study-grid .case-index-card .l-stack img {
-  object-fit: contain;
-}
 
     .case-index-card h4 {
       color: var(--blue1);
