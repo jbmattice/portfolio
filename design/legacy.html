@@ -32,46 +32,56 @@
     <!-- Left navigation contains only the case studies list -->
    <div w3-include-html="side.html"></div>
     <main id="main" class="tutorial-content" tabindex="-1">
-    
+      <section id="about" aria-labelledby="about-heading" class="content-section l-stack">
+            <h2 id="about-heading">Legacy Course Catalog and Transportation Application</h2>
+          
+              <span class="meta-tag">Accessibility rebuild • Mobile-first • Section 508 / WCAG 2.1 AA</span>
+              <p>Modernized and optimized legacy content into a mobile-responsive, 508-compliant platform. The work focused on making course and transportation information usable for students and parents across devices and assistive technologies.</p>
+              <p><strong>Key Insight:</strong> Accessibility issues often stem from structural constraints inside the system, not just visual design choices.</p>
+              <div>
+                <a href="https://isweb.fcps.edu/CTE/" class="cta-button" target="_blank" rel="noopener">Academy Transportation Finder <span aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span> <span class="sr-only">(opens in new tab)</span></a>
+              </div>
+              
+              <details>
+                <summary><strong>Challenges</strong></summary>
+                <ul>
+                  <li>Legacy content was not designed for accessibility and required substantial restructuring</li>
+                  <li>A mandatory CMS shell introduced layout and styling constraints that limited direct fixes</li>
+                  <li>Known accessibility defects existed in the underlying structure and brand styling</li>
+                  <li>The experience needed to work reliably on mobile, desktop, and with assistive technologies</li>
+                </ul>
+              </details>
+
+              <details>
+                <summary><strong>Solutions</strong></summary>
+                <ul>
+                  <li>Re-architected the content using semantic HTML to improve structure and assistive technology support</li>
+                  <li>Engineered custom HTML5/CSS3 workarounds to compensate for shell-level accessibility defects</li>
+                  <li>Remediated layout, navigation, contrast, focus, zoom, and reflow issues</li>
+                  <li>Added print support with a dedicated print stylesheet for users who needed hard copies</li>
+                  <li>Made incremental improvements over a three-month period while working within existing constraints</li>
+                </ul>
+              </details>
+
+              <details>
+                <summary><strong>Tradeoffs and Decisions</strong></summary>
+                <p>
+                  I could not change the CMS shell or brand styling directly, so I prioritized accessibility first and then
+                  improved usability with targeted enhancements such as print functionality and CSS refinements. If I had access
+                  to the shell CSS, I would have resolved more issues at the source; instead, I focused on the highest-impact
+                  changes that could be delivered safely within the existing system.
+                </p>
+              </details>
+
+              <p>
+                <strong>Impact:</strong> Students and parents now have full access to the information using screen readers,
+                keyboard navigation, and zoom up to 400%. The experience is also more usable on mobile and desktop, with
+                clearer structure, better performance, and improved print output.
+              </p>
+      </section>
     </main>
   </div>
 
-           <section id="about" aria-labelledby="about-heading" class="content-section l-stack">
-            <h2 id="about-heading">About Me</h2>
-            <p class="about-intro">
-              I help teams make their digital experiences usable for everyone, not just compliant on paper. I've spent years doing that inside Fairfax County Public Schools, one of the largest school districts in the country. I'm used to working in complex environments with real constraints — legacy systems, non-technical stakeholders, huge scale. My background is in education and psychology, which shapes how I approach accessibility. I don't just flag WCAG violations. I translate what needs to change into language developers and content teams can actually act on. That's the part I'm really good at — bridging the gap between the standard and the human.
-            </p>
-
-            <details>
-              <summary><strong>Cognitive and Human-Centered Design</strong></summary>
-              <ul>
-                <li>
-                  <strong>Reducing Cognitive Load and mental fatigue by:</strong>
-                  <ul>
-                    <li>Minimizing visual noise.</li>
-                    <li>Avoiding timed interactions.</li>
-                    <li>Structuring complex workflows.</li>
-                  </ul>
-                </li>
-                <li>
-                  <strong>Support varying attention spans and reading levels by:</strong>
-                  <ul>
-                    <li>Using plain language.</li>
-                    <li>Organizing content with headings.</li>
-                    <li>Breaking up blocks of text into shorter sentences and bulleted lists.</li>
-                    <li>Using accessible hyperlinks with clear calls to action.</li>
-                  </ul>
-                </li>
-                <li>
-                  <strong>Usability Beyond Technical Compliance:</strong>
-                  <ul>
-                    <li>Focusing on how real people experience an interface.</li>
-                    <li>Moving past checkbox audits.</li>
-                    <li>Including neurodivergent individuals, assistive technology users, and older/younger people.</li>
-                  </ul>
-                </li>
-              </ul>
-            </details>
 
  <footer style="background: var(--color-dark); color: #fcfcfc; padding: var(--space-m) 0; margin-top: var(--space-s);">
     <div class="l-center l-stack l-stack">
