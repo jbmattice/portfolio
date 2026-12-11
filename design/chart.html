@@ -1,0 +1,72 @@
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport uses width=device-width alone without initial-scale or zoom-blocking attributes -->
+  <meta name="viewport" content="width=device-width">
+
+  <title>Jennifer Mattice | Design Portfolio</title>
+  <meta name="description" content="Portfolio of digital accessibility-focused product design.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>text{font-family:sans-serif;font-weight:bold;font-size:70px;fill:%2316365c;}@media(prefers-color-scheme:dark){text{fill:%23E6F0FA;}}</style><rect width='100' height='100' rx='20' fill='%232d7d86'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle'>JM</text></svg>">
+<link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">Designed and implemented an accessible, mobile-first Gantt visualization for a high-visibility web platform serving ~45,000 students and families ahead of critical deadlines. Rather than treating the schedule as a single static view, I focused on making a 100+ page set of schedule examples—where complexity shifted from page to page—clear, accessible, and usable across devices and print workflows.
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+<script src="https://www.w3schools.com/lib/w3.js"></script>
+</head>
+<div w3-include-html="top.html"></div>
+ 
+  <div class="tutorial-shell">
+    <!-- Left navigation contains only the case studies list -->
+   <div w3-include-html="side.html"></div>
+    <main id="main" class="tutorial-content" tabindex="-1">
+            <h2 id="about-heading">Curriculum Chart</h2>
+          
+              <span class="meta-tag">Accessibility rebuild • Mobile-first • Section 508 / WCAG 2.1 AA</span>
+<h3>Overview</h3>
+              <p>Modernized and optimized legacy content into a mobile-responsive, 508-compliant platform. The work focused on making course and transportation information usable for students and parents across devices and assistive technologies.</p>
+              <p><strong>Key Insight:</strong> Accessibility issues often stem from structural constraints inside the system, not just visual design choices.</p>
+              <div>
+                <a href="https://isweb.fcps.edu/CTE/" class="cta-button" target="_blank" rel="noopener">Academy Transportation Finder <span aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span> <span class="sr-only">(opens in new tab)</span></a>
+              </div>
+<h3>Before and After</h3>
+<p>insert screenshots here</p>
+
+              <h3>Key Design and Content Decisions</h3>
+      <ul>
+        <li>Handling Page-to-Page Complexity (100+ Pages): Because schedule details and complexity varied from page to page across more than 100 pages of examples, I structured the presentation around consistent hierarchy and clear labeling so users could orient themselves quickly regardless of which page they opened.</li>
+        <li>Accessibility & Mobile Reflow: Addressed WCAG 2.1 accessibility issues and built a mobile-first responsive layout so users on assistive technologies or phones could navigate and comprehend schedule information without friction.</li>
+      </ul>
+             <h3>Takeaway and Next Steps</h3>
+      <p>Making complex, multi-page information easy to navigate requires consistent structure, accessible markup, and support for how people actually use information—on phones, with assistive tools, or on paper. Next, I would run targeted comprehension and task-completion checks with users across several high-variation pages to spot any lingering phrasing or layout friction.</p>
+      </section>
+    </main>
+  </div>
+
+
+ <footer style="background: var(--color-dark); color: #fcfcfc; padding: var(--space-m) 0; margin-top: var(--space-s);">
+    <div class="l-center l-stack l-stack">
+      
+      <!-- Footer Nav and Back to Top Link clustered neatly -->
+      <div class="l-cluster l-cluster--space-between">
+        <nav aria-label="Footer Quick Links">
+          <ul class="l-cluster" style="list-style: none; padding: 0; margin: 0;">
+            <li><a href="#about" style="color: #fcfcfc; font-weight: bold; text-decoration: underline;">About</a></li>
+            <li><a href="#projects" style="color: #fcfcfc; font-weight: bold; text-decoration: underline;">Portfolio</a></li>
+            <li><a href="#contact" style="color: #fcfcfc; font-weight: bold; text-decoration: underline;">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p>&copy; 2026 Built with semantic HTML and accessibility best practices. Uses <a href="https://phosphoricons.com/" style="color: #fcfcfc;" target="_blank" rel="noopener">Phosphor Icons <span aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span> <span class="sr-only">(opens in new tab)</span></a></p>
+        <p style="margin: 0;">
+          <a href="#main" style="color: #fcfcfc; font-weight: bold; text-decoration: underline;">
+            Back to top <span aria-hidden="true"><i class="ph ph-arrow-up"></i></span>
+          </a>
+        </p>
+    </div>
+  </footer>
+ <script>
+w3.includeHTML();
+</script>
+</body>
+</html>
