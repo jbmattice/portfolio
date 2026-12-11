@@ -1,32 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <!-- Viewport uses width=device-width alone without initial-scale or zoom-blocking attributes -->
-  <meta name="viewport" content="width=device-width">
-
-  <title>Jennifer Mattice | Design Portfolio</title>
-  <meta name="description" content="Portfolio of digital accessibility-focused product design.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>text{font-family:sans-serif;font-weight:bold;font-size:70px;fill:%2316365c;}@media(prefers-color-scheme:dark){text{fill:%23E6F0FA;}}</style><rect width='100' height='100' rx='20' fill='%232d7d86'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle'>JM</text></svg>">
-<link rel="stylesheet" type="text/css" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-<script src="https://www.w3schools.com/lib/w3.js"></script>
-</head>
-<body>
-  <a href="#main" class="skip-link">Skip to main content</a>
-
-  <!-- Polite live region announces view transitions for screen reader users -->
-  <div id="route-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- Full-width header banner with full-width horizontal rule -->
-  <header class="top-banner">
 	  <div w3-include-html="top.html"></div>
-  </header>
-
+ 
   <div class="tutorial-shell">
     <!-- Left navigation contains only the case studies list -->
    <div w3-include-html="side.html"></div>
@@ -151,28 +124,7 @@ I help teams make their digital experiences usable for everyone, not just compli
 
   </main>
 
-  <footer style="background: var(--color-dark); color: #fcfcfc; padding: var(--space-m) 0; margin-top: var(--space-s);">
-    <div class="l-center l-stack l-stack">
-      
-      <!-- Footer Nav and Back to Top Link clustered neatly -->
-      <div class="l-cluster l-cluster--space-between">
-        <nav aria-label="Footer Quick Links">
-          <ul class="l-cluster" style="list-style: none; padding: 0; margin: 0;">
-            <li><a href="#about" style="color: #fcfcfc; font-weight: bold; text-decoration: underline;">About</a></li>
-            <li><a href="#projects" style="color: #fcfcfc; font-weight: bold; text-decoration: underline;">Portfolio</a></li>
-            <li><a href="#contact" style="color: #fcfcfc; font-weight: bold; text-decoration: underline;">Contact</a></li>
-          </ul>
-        </nav>
-      </div>
-      <p>&copy; 2026 Built with semantic HTML and accessibility best practices. Uses <a href="https://phosphoricons.com/" style="color: #fcfcfc;" target="_blank" rel="noopener">Phosphor Icons <span aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span> <span class="sr-only">(opens in new tab)</span></a></p>
-        <p style="margin: 0;">
-          <a href="#main" style="color: #fcfcfc; font-weight: bold; text-decoration: underline;">
-            Back to top <span aria-hidden="true"><i class="ph ph-arrow-up"></i></span>
-          </a>
-        </p>
-    </div>
-  </footer>
- <script>
+	  <div w3-include-html="footer.html"></div> <script>
 w3.includeHTML();
 </script>
 </body>
