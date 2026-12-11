@@ -367,7 +367,7 @@
 
     .cta-button:hover,
     .cta-button:focus-visible {
-      background-color: var(--green1);
+      background-color: var(--ltbl-gr);
       color: #fcfcfc;
     }
 
