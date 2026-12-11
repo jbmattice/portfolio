@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
-
+<script src="w3.js"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -24,12 +24,12 @@
 
   <!-- Full-width header banner with full-width horizontal rule -->
   <header class="top-banner">
- <!–#include file=”top.html” –>
+	  <div w3-include-html="top.html"></div>
   </header>
 
   <div class="tutorial-shell">
     <!-- Left navigation contains only the case studies list -->
-   <!–#include file=”side.html” –>
+   <div w3-include-html="side.html"></div>
     <main id="main" class="tutorial-content" tabindex="-1">
 <h2 id="about-heading">About Me</h2>
        <section class="about-me">
@@ -172,6 +172,8 @@ I help teams make their digital experiences usable for everyone, not just compli
         </p>
     </div>
   </footer>
- 
+ <script>
+w3.includeHTML();
+</script>
 </body>
 </html>
