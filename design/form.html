@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport uses width=device-width alone without initial-scale or zoom-blocking attributes -->
+  <meta name="viewport" content="width=device-width">
+
+  <title>Virginia Preschool Initiative (VPI) Application Form | Jennifer Mattice | Digital Accessibility Portfolio</title>
+  <meta name="description" content="Portfolio of digital accessibility-focused product design, audits, and remediation work.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>text{font-family:sans-serif;font-weight:bold;font-size:70px;fill:%2316365c;}@media(prefers-color-scheme:dark){text{fill:%23E6F0FA;}}</style><rect width='100' height='100' rx='20' fill='%232d7d86'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle'>JM</text></svg>">
+<link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+<script src="https://www.w3schools.com/lib/w3.js"></script>
+
+</head>
+<div w3-include-html="top.html"></div>
+ 
+  <div class="tutorial-shell">
+    <!-- Left navigation contains only the case studies list -->
+   <div w3-include-html="side.html"></div>
+    <main id="main" class="tutorial-content" tabindex="-1">
+            <h2 id="about-heading">Virginia Preschool Initiative (VPI) Application Form</h2>
+          
+              <span class="meta-tag">Form UX • Information architecture • Platform constraints</span>
+<h3>Overview</h3>
+              <p>Required family application form for the Virginia Preschool Initiative (VPI) in Fairfax County Public Schools—supporting 3- and 4-year-old students with economic or educational risk factors, as well as students with Individualized Education Plans (IEPs) who meet state eligibility guidelines regardless of income. Built using built-in web components to collect required eligibility information.</p>
+              <p><strong>Key Insight:</strong> Even when built-in components limit validation or input tooling, reorganizing questions into logical page groups helps families move through required information with less friction.</p>
+              <div>
+                <a href="https://www.fcps.edu/virginia-preschool-initiative-vpi-application-form" class="cta-button" target="_blank" rel="noopener">View the eligibilyt form <span aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span> <span class="sr-only">(opens in new tab)</span></a>
+              </div>
+<h3>Constraints and Where I Shaped the Experience</h3>
+      <ul>
+        <li>Pagination & Question Grouping: Reorganized questions from the paper form so related items could be grouped cleanly for multi-page flow.</li>
+        <li>Missing Required-Field Messaging: Worked within built-in web components that lacked messaging when required fields were left blank—making clear upfront guidance and field organization extra important.</li>
+        <li>Address Accuracy Limits: The current setup doesn't use modern address-lookup/verification tools that I would have used to capture cleaner, more accurate addresses.</li>
+        <li>Platform Tradeoffs: Accepted built-in component behavior where custom rewrites weren't practical, focusing on structure and clarity within existing constraints.</li>
+      </ul>
+             <h3>Takeaway and Next Steps</h3>
+      <p>When platform components restrict error feedback or input tooling, thoughtful question grouping and clear structure help carry the load. Next, I would test the paginated flow with families—especially around required fields and address entry—to see where missing error cues cause hesitation or rework.</p>
+      </section>
+    </main>
+  </div>
+
+
+   <div w3-include-html="footer.html"></div> <script>
+w3.includeHTML();
+</script>
+</body>
+</html>
